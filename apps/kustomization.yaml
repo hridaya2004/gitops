@@ -4,3 +4,4 @@ kind: Kustomization
 resources:
   - portfolio
   - monitoring
+  - scrapychat
