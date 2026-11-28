@@ -4,11 +4,11 @@ data:
   admin.enabled: "false"
   url: https://100.94.105.116:30443
   oidc.config: |
-    name: Authentik
-    issuer: https://auth.hridaya.dev/application/o/argocd/
-    clientID: argocd
-    clientSecret: $argocd-authentik-oidc:clientSecret
-    requestedScopes: ["openid", "profile", "email"]
+    name: Pocket ID
+    issuer: https://auth.hridaya.dev
+    clientID: 21d335bb-07b1-4dd1-be09-70bff8e91ee2
+    clientSecret: $argocd-pocket-id-oidc:clientSecret
+    requestedScopes: ["openid", "profile", "email", "groups"]
 kind: ConfigMap
 metadata:
   labels:

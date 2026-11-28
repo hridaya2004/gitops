@@ -8,10 +8,10 @@ resources:
   - add-ons/sealed-secrets.yaml
   - add-ons/traefik.yaml
   - add-ons/cnpg.yaml
-  - add-ons/authentik.yaml
   # services
   - services/app-lms.yaml
   - services/app-scrapychat.yaml
   - services/app-gitea.yaml
   - services/app-change-detection.yaml
   - services/app-vaultwarden.yaml
+  - services/app-pocket-id.yaml
