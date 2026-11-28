@@ -1,0 +1,11 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-server
+spec:
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      # Node has no spare CPU for a surge pod; replace in place.
+      maxSurge: 0
+      maxUnavailable: 1
