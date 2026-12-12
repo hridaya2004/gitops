@@ -28,7 +28,7 @@ spec:
           ingressClass:
             enabled: false
       repoURL: https://traefik.github.io/charts
-      targetRevision: 42.4.3
+      targetRevision: 43.2.0
     - path: infra/traefik-gateway
       repoURL: https://github.com/hridaya2004/gitops.git
       targetRevision: main
