@@ -1,21 +1,34 @@
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
 metadata:
   name: require-resource-limits
 spec:
-  rules:
-    - match:
-        any:
-          - resources:
-              kinds:
-                - Pod
-      name: check-resources
-      validate:
-        message: CPU and memory resource limits are required
-        pattern:
-          spec:
-            containers:
-              - resources:
-                  limits:
-                    memory: ?*
-  validationFailureAction: Audit
+  matchConstraints:
+    resourceRules:
+      - apiGroups:
+          - ""
+        apiVersions:
+          - v1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - pods
+  validationActions:
+    - Audit
+  autogen:
+    podControllers:
+      controllers:
+        - cronjobs
+        - daemonsets
+        - deployments
+        - jobs
+        - replicasets
+        - statefulsets
+  validations:
+    - message: CPU and memory resource limits are required
+      expression: >-
+        object.spec.?containers.orValue([]).all(container,
+        has(container.resources) && has(container.resources.limits) &&
+        has(container.resources.limits.memory) &&
+        container.resources.limits.memory != '')
