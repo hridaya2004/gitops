@@ -1,19 +1,32 @@
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
 metadata:
   name: disallow-latest-tag
 spec:
-  rules:
-    - match:
-        any:
-          - resources:
-              kinds:
-                - Pod
-      name: require-image-tag
-      validate:
-        message: Using :latest tag is not allowed
-        pattern:
-          spec:
-            containers:
-              - image: '!*:latest'
-  validationFailureAction: Audit
+  matchConstraints:
+    resourceRules:
+      - apiGroups:
+          - ""
+        apiVersions:
+          - v1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - pods
+  validationActions:
+    - Audit
+  autogen:
+    podControllers:
+      controllers:
+        - cronjobs
+        - daemonsets
+        - deployments
+        - jobs
+        - replicasets
+        - statefulsets
+  validations:
+    - message: Using :latest tag is not allowed
+      expression: >-
+        object.spec.?containers.orValue([]).all(container,
+        !has(container.image) || !container.image.endsWith(':latest'))
