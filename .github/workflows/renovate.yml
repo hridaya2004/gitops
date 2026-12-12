@@ -1,0 +1,35 @@
+name: Renovate
+
+on:
+  schedule:
+    # Mondays 06:00 UTC - weekly dependency update PRs
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
+jobs:
+  renovate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Self-hosted Renovate
+        uses: renovatebot/github-action@v48.0.2
+        with:
+          # Workflow (GITHUB_TOKEN) only - no PAT. Requires:
+          # Settings > Actions > General > Workflow permissions:
+          # "Read and write permissions" + "Allow GitHub Actions to
+          # create and approve pull requests".
+          # Note: this token cannot update workflow files, so the
+          # github-actions manager is disabled in renovate.json and
+          # the action pins above are bumped manually.
+          token: ${{ github.token }}
