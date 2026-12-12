@@ -29,7 +29,7 @@ spec:
               limits:
                 memory: 256Mi
       repoURL: https://kyverno.github.io/kyverno
-      targetRevision: 3.9.2
+      targetRevision: 3.10.0
     - path: infra/kyverno
       repoURL: https://github.com/hridaya2004/gitops.git
       targetRevision: main
