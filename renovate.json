@@ -1,0 +1,59 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+
+  "enabledManagers": ["argocd", "kubernetes", "kustomize"],
+
+  "argocd": {
+    "managerFilePatterns": ["/^argocd-apps/.*\\.ya?ml$/"]
+  },
+
+  "dependencyDashboard": true,
+  "prHourlyLimit": 4,
+  "prConcurrentLimit": 10,
+
+  "packageRules": [
+    {
+      "description": "Own SHA-pinned app images: deployed by their own repos' CI, never propose updates",
+      "matchDatasources": ["docker"],
+      "matchPackagePatterns": [
+        "^ghcr\\.io/hridaya2004/",
+        "^ghcr\\.io/whyredfire/rustbin$"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "scrapychat tracks main in its own repo",
+      "matchFileNames": ["argocd-apps/services/app-scrapychat.yaml"],
+      "enabled": false
+    },
+    {
+      "description": "Kyverno policy contains a '!*:latest' glob pattern, not a real image",
+      "matchFileNames": ["infra/kyverno/policies/disallow-latest-tag.yaml"],
+      "enabled": false
+    },
+    {
+      "description": "Grouped patch updates for Helm charts referenced from Argo CD Applications",
+      "matchManagers": ["argocd"],
+      "matchUpdateTypes": ["patch"],
+      "groupName": "helm patch updates"
+    },
+    {
+      "description": "Grouped minor updates for Helm charts - review CRD changes before merging",
+      "matchManagers": ["argocd"],
+      "matchUpdateTypes": ["minor"],
+      "groupName": "helm minor updates"
+    },
+    {
+      "description": "Major Helm updates stay separate and ungrouped",
+      "matchManagers": ["argocd"],
+      "matchUpdateTypes": ["major"],
+      "labels": ["dependencies", "major"]
+    },
+    {
+      "description": "Never automerge: merging to main deploys immediately via Argo CD auto-sync",
+      "matchManagers": ["argocd", "kubernetes", "kustomize"],
+      "automerge": false
+    }
+  ]
+}
