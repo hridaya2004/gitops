@@ -11,6 +11,34 @@ spec:
     server: https://kubernetes.default.svc
   project: default
   sources:
+    - chart: pocket-id
+      helm:
+        values: |
+          appUrl: https://auth.hridaya.dev
+
+          replicaCount: 1
+
+          existingSecret: pocket-id
+
+          extraEnv:
+            - name: DB_CONNECTION_STRING
+              valueFrom:
+                secretKeyRef:
+                  name: pocket-id-db-app
+                  key: uri
+
+          service:
+            port: 80
+
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 50m
+              memory: 128Mi
+      repoURL: ghcr.io/pocket-id/charts
+      targetRevision: 3.0.0
     - path: apps/pocket-id
       repoURL: https://github.com/hridaya2004/gitops.git
       targetRevision: main
