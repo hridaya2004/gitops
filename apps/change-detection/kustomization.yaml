@@ -4,6 +4,8 @@ resources:
   - ../baseline
   - deployment.yaml
   - service.yaml
+  - browser-deployment.yaml
+  - browser-service.yaml
   - pvc.yaml
   - httproute.yaml
   - middleware.yaml

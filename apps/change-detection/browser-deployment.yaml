@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: change-detection-browser
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: change-detection-browser
+  template:
+    metadata:
+      labels:
+        app: change-detection-browser
+    spec:
+      containers:
+        - image: dgtlmoon/sockpuppetbrowser:0.0.5
+          name: browser
+          ports:
+            - containerPort: 3000
+          resources:
+            limits:
+              cpu: "1"
+              memory: 1Gi
+            requests:
+              cpu: 100m
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+          volumeMounts:
+            - mountPath: /dev/shm
+              name: shm
+      volumes:
+        - emptyDir:
+            medium: Memory
+            sizeLimit: 256Mi
+          name: shm
