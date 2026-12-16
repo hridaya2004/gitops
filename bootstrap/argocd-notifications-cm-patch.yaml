@@ -4,7 +4,7 @@ data:
     token: $telegram-token
   subscriptions: |
     - recipients:
-        - telegram:-4659040035
+        - telegram:-1005689960593
       triggers:
         - on-sync-succeeded
         - on-sync-failed
