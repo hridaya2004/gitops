@@ -38,7 +38,7 @@ spec:
               cpu: 50m
               memory: 128Mi
       repoURL: ghcr.io/pocket-id/charts
-      targetRevision: 3.2.0
+      targetRevision: 3.3.0
     - path: apps/pocket-id
       repoURL: https://github.com/hridaya2004/gitops.git
       targetRevision: main
