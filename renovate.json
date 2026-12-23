@@ -17,8 +17,7 @@
       "description": "Own SHA-pinned app images: deployed by their own repos' CI, never propose updates",
       "matchDatasources": ["docker"],
       "matchPackagePatterns": [
-        "^ghcr\\.io/hridaya2004/",
-        "^ghcr\\.io/whyredfire/rustbin$"
+        "^ghcr\\.io/hridaya2004/"
       ],
       "enabled": false
     },
