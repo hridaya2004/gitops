@@ -1,31 +1,38 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: rustbin
+  name: wastebin
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app.kubernetes.io/name: rustbin
+      app.kubernetes.io/name: wastebin
   strategy:
     type: Recreate
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: rustbin
+        app.kubernetes.io/name: wastebin
     spec:
       containers:
         - env:
-            - name: DATABASE_URL
-              value: sqlite:///data/rustbin.db?mode=rwc
-          image: ghcr.io/hridaya2004/rustbin:v1.0
+            - name: WASTEBIN_DATABASE_PATH
+              value: /data/state.db
+            - name: WASTEBIN_BASE_URL
+              value: https://bin.hridaya.dev
+            - name: TMPDIR
+              value: /data
+          envFrom:
+            - secretRef:
+                name: wastebin
+          image: quxfoo/wastebin:3.9.0
           livenessProbe:
             httpGet:
               path: /
               port: http
-          name: rustbin
+          name: wastebin
           ports:
-            - containerPort: 3000
+            - containerPort: 8088
               name: http
           readinessProbe:
             httpGet:
@@ -47,13 +54,13 @@ spec:
             - mountPath: /data
               name: data
       securityContext:
-        fsGroup: 65532
-        runAsGroup: 65532
+        fsGroup: 10001
+        runAsGroup: 10001
         runAsNonRoot: true
-        runAsUser: 65532
+        runAsUser: 10001
         seccompProfile:
           type: RuntimeDefault
       volumes:
         - name: data
           persistentVolumeClaim:
-            claimName: rustbin-data
+            claimName: wastebin-data

@@ -3,15 +3,15 @@ kind: Application
 metadata:
   finalizers:
     - resources-finalizer.argocd.argoproj.io
-  name: rustbin
+  name: wastebin
   namespace: argocd
 spec:
   destination:
-    namespace: rustbin
+    namespace: wastebin
     server: https://kubernetes.default.svc
   project: default
   source:
-    path: apps/rustbin
+    path: apps/wastebin
     repoURL: https://github.com/hridaya2004/gitops.git
     targetRevision: main
   syncPolicy:
