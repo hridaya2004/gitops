@@ -8,6 +8,7 @@ data:
     issuer: https://auth.hridaya.dev
     clientID: 21d335bb-07b1-4dd1-be09-70bff8e91ee2
     clientSecret: $argocd-pocket-id-oidc:clientSecret
+    cliClientID: argocd-cli
     requestedScopes: ["openid", "profile", "email", "groups"]
 kind: ConfigMap
 metadata:
