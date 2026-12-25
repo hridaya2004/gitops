@@ -1,0 +1,283 @@
+{
+  "uid": "logs",
+  "title": "Logs",
+  "timezone": "browser",
+  "schemaVersion": 42,
+  "editable": true,
+  "graphTooltip": 1,
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "editorMode": "code",
+          "queryType": "statsRange",
+          "expr": "kubernetes.pod_namespace:in($namespace) !\"kube-probe\"\n| format if (kubernetes.pod_name:*) \"<kubernetes.pod_name>\" as deployment\n| format if (!kubernetes.pod_name:*) \"<kubernetes.container_name>\" as deployment\n| replace_regexp (\"(-[bcdfghjklmnpqrstvwxz2456789]{6,10}-[bcdfghjklmnpqrstvwxz2456789]{5}|-[0-9]{8}-[bcdfghjklmnpqrstvwxz2456789]{5}|-[bcdfghjklmnpqrstvwxz2456789]{5}|-[0-9]+)$\", \"\") at deployment\n| filter deployment:in($deployment)\n| format if (!level:* _msg:~\"\\\\b(ERROR|ERR|FATAL|PANIC)\\\\b|level=(error|fatal)|\\\\[(E|error|crit|alert|emerg)\\\\]\") \"error\" as level\n| format if (!level:* _msg:~\"\\\\b(WARN|WARNING|WRN)\\\\b|level=warn|\\\\[(W|warn)\\\\]\") \"warning\" as level\n| format if (level:~\"(?i)^(err|crit|fatal|panic|50|60)\" or DownstreamStatus:~\"^5\") \"error\" as level\n| format if (level:~\"(?i)^(warn|40)\") \"warning\" as level\n| format if (!level:in(\"error\",\"warning\")) \"info\" as level\n| format if (RequestMethod:*) \"<RequestMethod> <RequestHost><RequestPath> <DownstreamStatus>\" as _msg\n| replace_regexp if (_msg:~\"^\\\\S+Z +(TRACE|DEBUG|INFO|WARN|ERROR) \") (\"^\\\\S+Z +[A-Z]+ +\", \"\") at _msg\n| format if (_msg:\"missing _msg field\" error:*) \"<error>\" as _msg\n| format if (method:* path:* status:*) \"<method> <path> <status>\" as _msg\n| format if (\"record.message\":*) \"<record.message>\" as _msg\n| filter level:in($level) _msg:~\"(?i)$search\"\n| stats by (level) count() as logs",
+          "legendFormat": "{{level}}"
+        }
+      ],
+      "maxDataPoints": 100,
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "lineWidth": 0,
+            "barAlignment": 1,
+            "stacking": {
+              "mode": "normal"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "info"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "warning"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "error"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "right",
+          "calcs": [
+            "sum"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "logs",
+      "title": "",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 24,
+        "h": 22
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "editorMode": "code",
+          "queryType": "instant",
+          "expr": "kubernetes.pod_namespace:in($namespace) !\"kube-probe\"\n| format if (kubernetes.pod_name:*) \"<kubernetes.pod_name>\" as deployment\n| format if (!kubernetes.pod_name:*) \"<kubernetes.container_name>\" as deployment\n| replace_regexp (\"(-[bcdfghjklmnpqrstvwxz2456789]{6,10}-[bcdfghjklmnpqrstvwxz2456789]{5}|-[0-9]{8}-[bcdfghjklmnpqrstvwxz2456789]{5}|-[bcdfghjklmnpqrstvwxz2456789]{5}|-[0-9]+)$\", \"\") at deployment\n| filter deployment:in($deployment)\n| format if (!level:* _msg:~\"\\\\b(ERROR|ERR|FATAL|PANIC)\\\\b|level=(error|fatal)|\\\\[(E|error|crit|alert|emerg)\\\\]\") \"error\" as level\n| format if (!level:* _msg:~\"\\\\b(WARN|WARNING|WRN)\\\\b|level=warn|\\\\[(W|warn)\\\\]\") \"warning\" as level\n| format if (level:~\"(?i)^(err|crit|fatal|panic|50|60)\" or DownstreamStatus:~\"^5\") \"error\" as level\n| format if (level:~\"(?i)^(warn|40)\") \"warning\" as level\n| format if (!level:in(\"error\",\"warning\")) \"info\" as level\n| format if (RequestMethod:*) \"<RequestMethod> <RequestHost><RequestPath> <DownstreamStatus>\" as _msg\n| replace_regexp if (_msg:~\"^\\\\S+Z +(TRACE|DEBUG|INFO|WARN|ERROR) \") (\"^\\\\S+Z +[A-Z]+ +\", \"\") at _msg\n| format if (_msg:\"missing _msg field\" error:*) \"<error>\" as _msg\n| format if (method:* path:* status:*) \"<method> <path> <status>\" as _msg\n| format if (\"record.message\":*) \"<record.message>\" as _msg\n| filter level:in($level) _msg:~\"(?i)$search\"",
+          "maxLines": 500
+        }
+      ],
+      "options": {
+        "showTime": true,
+        "wrapLogMessage": false,
+        "enableLogDetails": true,
+        "sortOrder": "Descending",
+        "dedupStrategy": "none",
+        "enableInfiniteScrolling": false,
+        "displayedFields": [
+          "kubernetes.pod_namespace",
+          "___LOG_LINE_BODY___"
+        ]
+      }
+    }
+  ],
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "refresh": "",
+  "templating": {
+    "list": [
+      {
+        "type": "query",
+        "name": "namespace",
+        "label": "Namespace",
+        "datasource": {
+          "type": "victoriametrics-logs-datasource",
+          "uid": "victorialogs"
+        },
+        "query": {
+          "refId": "namespace",
+          "type": "fieldValue",
+          "field": "kubernetes.pod_namespace",
+          "query": "*",
+          "limit": 100
+        },
+        "refresh": 2,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        }
+      },
+      {
+        "type": "query",
+        "name": "deployment",
+        "label": "Deployment",
+        "datasource": {
+          "type": "victoriametrics-logs-datasource",
+          "uid": "victorialogs"
+        },
+        "query": {
+          "refId": "deployment",
+          "type": "fieldValue",
+          "field": "deployment",
+          "query": "kubernetes.pod_namespace:in($namespace) | format if (kubernetes.pod_name:*) \"<kubernetes.pod_name>\" as deployment | format if (!kubernetes.pod_name:*) \"<kubernetes.container_name>\" as deployment | replace_regexp (\"(-[bcdfghjklmnpqrstvwxz2456789]{6,10}-[bcdfghjklmnpqrstvwxz2456789]{5}|-[0-9]{8}-[bcdfghjklmnpqrstvwxz2456789]{5}|-[bcdfghjklmnpqrstvwxz2456789]{5}|-[0-9]+)$\", \"\") at deployment",
+          "limit": 100
+        },
+        "refresh": 2,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "description": "The pod name without its random suffix"
+      },
+      {
+        "type": "custom",
+        "name": "level",
+        "label": "Level",
+        "query": "error,warning,info",
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "options": []
+      },
+      {
+        "type": "textbox",
+        "name": "search",
+        "label": "Search",
+        "query": "",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "type": "adhoc",
+        "name": "filters",
+        "label": "More",
+        "datasource": {
+          "type": "victoriametrics-logs-datasource",
+          "uid": "victorialogs"
+        },
+        "filters": [],
+        "baseFilters": [],
+        "allowCustomValue": true,
+        "defaultKeys": [
+          {
+            "text": "kubernetes.container_name",
+            "value": "kubernetes.container_name"
+          },
+          {
+            "text": "kubernetes.pod_name",
+            "value": "kubernetes.pod_name"
+          },
+          {
+            "text": "DownstreamStatus",
+            "value": "DownstreamStatus"
+          },
+          {
+            "text": "RequestHost",
+            "value": "RequestHost"
+          },
+          {
+            "text": "RequestPath",
+            "value": "RequestPath"
+          }
+        ]
+      }
+    ]
+  }
+}

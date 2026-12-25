@@ -1,0 +1,273 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+  annotations:
+    argocd.argoproj.io/compare-options: ServerSideDiff=true
+  name: monitoring
+  namespace: argocd
+spec:
+  destination:
+    namespace: monitoring
+    server: https://kubernetes.default.svc
+  project: default
+  sources:
+    - chart: victoria-metrics-k8s-stack
+      helm:
+        values: |
+          fullnameOverride: monitoring
+          # No alerting yet, and the dashboards live in infra/monitoring
+          syncJob:
+            enabled: false
+          alertmanager:
+            enabled: false
+          vmalert:
+            enabled: false
+          # VMSingle scrapes by itself
+          vmagent:
+            enabled: false
+          # k3s runs these inside its own process
+          kubeApiServer:
+            enabled: false
+          kubeControllerManager:
+            enabled: false
+          kubeScheduler:
+            enabled: false
+          kubeEtcd:
+            enabled: false
+          coreDns:
+            enabled: false
+          kubelet:
+            vmScrapes:
+              # CPU and memory per pod, without cAdvisor's 12,000 other series
+              resources:
+                enabled: true
+              cadvisor:
+                enabled: false
+              kubelet:
+                enabled: false
+              probes:
+                enabled: false
+            vmScrape:
+              spec:
+                relabelConfigs:
+                  - targetLabel: job
+                    replacement: kubelet
+                metricRelabelConfigs:
+                  - action: keep
+                    sourceLabels: [__name__]
+                    regex: pod_(cpu_usage_seconds_total|memory_working_set_bytes)
+          victoria-metrics-operator:
+            admissionWebhooks:
+              enabled: false
+            crds:
+              cleanup:
+                enabled: false
+            operator:
+              disable_prometheus_converter: true
+            rbac:
+              aggregatedClusterRoles:
+                enabled: false
+            serviceMonitor:
+              enabled: false
+            resources:
+              limits:
+                cpu: 500m
+                memory: 256Mi
+              requests:
+                cpu: 10m
+                memory: 64Mi
+          vmsingle:
+            spec:
+              disableSelfServiceScrape: true
+              logFormat: json
+              ingestOnlyMode: false
+              selectAllByDefault: true
+              retentionPeriod: 90d
+              useStrictSecurity: true
+              storage:
+                resources:
+                  requests:
+                    storage: 10Gi
+              resources:
+                limits:
+                  cpu: 1000m
+                  memory: 512Mi
+                requests:
+                  cpu: 50m
+                  memory: 128Mi
+          vlsingle:
+            enabled: true
+            spec:
+              logFormat: json
+              disableSelfServiceScrape: true
+              retentionPeriod: 90d
+              extraArgs:
+                memory.allowedPercent: "40"
+              # local-path does not enforce the volume size
+              retentionMaxDiskSpaceUsageBytes: 9GiB
+              useStrictSecurity: true
+              storage:
+                resources:
+                  requests:
+                    storage: 10Gi
+              resources:
+                limits:
+                  cpu: 2000m
+                  memory: 512Mi
+                requests:
+                  cpu: 20m
+                  memory: 128Mi
+          vlagent:
+            enabled: true
+            spec:
+              logFormat: json
+              extraArgs:
+                # Color codes hide the level from the dashboard's filter
+                kubernetesCollector.decolorizeFields: _msg
+              disableSelfServiceScrape: true
+              resources:
+                limits:
+                  cpu: 200m
+                  memory: 128Mi
+                requests:
+                  cpu: 10m
+                  memory: 32Mi
+          kube-state-metrics:
+            collectors:
+              - pods
+            metricAllowlist:
+              - kube_pod_container_status_restarts_total
+              - kube_pod_status_phase
+              - kube_pod_status_ready
+            resources:
+              limits:
+                cpu: 200m
+                memory: 128Mi
+              requests:
+                cpu: 10m
+                memory: 32Mi
+          prometheus-node-exporter:
+            extraArgs:
+              - --collector.disable-defaults
+              - --collector.cpu
+              - --collector.filesystem
+              - --collector.meminfo
+              - --collector.thermal_zone
+            resources:
+              limits:
+                cpu: 200m
+                memory: 64Mi
+              requests:
+                cpu: 10m
+                memory: 16Mi
+          grafana:
+            deploymentStrategy:
+              type: Recreate
+            rbac:
+              create: false
+            automountServiceAccountToken: false
+            initChownData:
+              enabled: false
+            persistence:
+              enabled: true
+              size: 1Gi
+            sidecar:
+              dashboards:
+                enabled: false
+              datasources:
+                enabled: false
+            vmScrape:
+              enabled: false
+            plugins:
+              - victoriametrics-logs-datasource@0.36.1
+            datasources:
+              datasources.yaml:
+                apiVersion: 1
+                datasources:
+                  - name: VictoriaMetrics
+                    type: prometheus
+                    uid: victoriametrics
+                    url: http://vmsingle-monitoring:8428
+                    isDefault: true
+                    jsonData:
+                      timeInterval: 30s
+                  - name: VictoriaLogs
+                    type: victoriametrics-logs-datasource
+                    uid: victorialogs
+                    url: http://vlsingle-monitoring:9428
+            dashboardProviders:
+              dashboardproviders.yaml:
+                apiVersion: 1
+                providers:
+                  - name: default
+                    type: file
+                    options:
+                      path: /var/lib/grafana/dashboards/default
+            dashboardsConfigMaps:
+              default: grafana-dashboards
+            env:
+              GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
+            grafana.ini:
+              log:
+                level: warn
+                # Warns every 5 minutes that no manifests are configured
+                filters: search-manifest-watcher:error
+              log.console:
+                format: json
+              analytics:
+                check_for_updates: false
+                reporting_enabled: false
+              # Installed or started by default; they take memory and none is used
+              plugins:
+                disable_plugins: >-
+                  grafana-advisor-app,grafana-exploretraces-app,grafana-lokiexplore-app,grafana-metricsdrilldown-app,grafana-pyroscope-app,cloudwatch,elasticsearch,grafana-postgresql-datasource,grafana-pyroscope-datasource,influxdb,jaeger,loki,mssql,mysql,opentsdb,stackdriver,tempo,zipkin
+              server:
+                root_url: https://grafana.hridaya.dev
+              auth:
+                disable_login_form: true
+              auth.generic_oauth:
+                enabled: true
+                name: Pocket ID
+                auto_login: true
+                # Public client in Pocket ID: PKCE, no secret
+                client_id: grafana
+                auth_style: InParams
+                auth_url: https://auth.hridaya.dev/authorize
+                token_url: https://auth.hridaya.dev/api/oidc/token
+                api_url: https://auth.hridaya.dev/api/oidc/userinfo
+                scopes: openid email profile groups
+                use_pkce: true
+                role_attribute_path: contains(groups[*], 'admins') && 'GrafanaAdmin'
+                role_attribute_strict: true
+                allow_assign_grafana_admin: true
+            resources:
+              limits:
+                cpu: 500m
+                memory: 512Mi
+              requests:
+                cpu: 20m
+                memory: 128Mi
+            route:
+              main:
+                enabled: true
+                hostnames:
+                  - grafana.hridaya.dev
+                parentRefs:
+                  - kind: Gateway
+                    name: traefik-gateway
+                    namespace: traefik
+                    sectionName: websecure
+      repoURL: https://victoriametrics.github.io/helm-charts
+      targetRevision: 0.101.0
+    - path: infra/monitoring
+      repoURL: https://github.com/hridaya2004/gitops.git
+      targetRevision: main
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

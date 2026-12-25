@@ -16,6 +16,19 @@ spec:
         values: |
           nodeSelector:
             node-role.kubernetes.io/control-plane: "true"
+          # Feeds the Grafana dashboards. Query strings can carry OAuth codes.
+          accessLog:
+            enabled: true
+            format: json
+            fields:
+              queryParameters:
+                defaultMode: drop
+              headers:
+                defaultMode: drop
+                names:
+                  Cf-Connecting-Ip: keep
+                  Cf-Ipcountry: keep
+                  User-Agent: keep
           providers:
             kubernetesGateway:
               enabled: true
