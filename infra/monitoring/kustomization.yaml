@@ -14,5 +14,6 @@ configMapGenerator:
     files:
       - dashboards/overview.json
       - dashboards/logs.json
+      - dashboards/nodes-pods.json
 generatorOptions:
   disableNameSuffixHash: true
