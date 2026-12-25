@@ -233,6 +233,12 @@ spec:
                     type: jaeger
                     uid: victoriatraces
                     url: http://vtsingle-monitoring:10428/select/jaeger
+                  # Same store over LogsQL, which can aggregate spans. The plugin's
+                  # health check fails on the version, the queries work
+                  - name: VictoriaTraces spans
+                    type: victoriametrics-logs-datasource
+                    uid: victoriatraces-spans
+                    url: http://vtsingle-monitoring:10428
             dashboardProviders:
               dashboardproviders.yaml:
                 apiVersion: 1
