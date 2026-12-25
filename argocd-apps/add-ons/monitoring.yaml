@@ -149,6 +149,18 @@ spec:
                 cpu: 10m
                 memory: 32Mi
           prometheus-node-exporter:
+            vmScrape:
+              spec:
+                endpoints:
+                  - port: metrics
+                    # The scrape only knows the node by its IP
+                    relabelConfigs:
+                      - sourceLabels: [__meta_kubernetes_pod_node_name]
+                        targetLabel: node
+                    metricRelabelConfigs:
+                      - action: drop
+                        source_labels: [mountpoint]
+                        regex: "/var/lib/kubelet/pods.+"
             extraArgs:
               - --collector.disable-defaults
               - --collector.cpu
