@@ -36,6 +36,13 @@ spec:
         - podSelector:
             matchLabels:
               app.kubernetes.io/name: vmsingle
+        # Pushes its metrics over OTLP
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: scrapychat
+          podSelector:
+            matchLabels:
+              app: scrapychat-auth
       ports:
         - port: 8428
           protocol: TCP

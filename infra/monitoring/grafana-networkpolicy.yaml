@@ -31,6 +31,13 @@ spec:
         - podSelector:
             matchLabels:
               app.kubernetes.io/name: vlsingle
+    - ports:
+        - port: 10428
+          protocol: TCP
+      to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: vtsingle
     # Pocket ID, through Cloudflare, and the logs plugin from grafana.com
     - ports:
         - port: 443

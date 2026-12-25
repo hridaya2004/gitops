@@ -1,0 +1,31 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: vtsingle
+  namespace: monitoring
+spec:
+  egress: []
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: grafana
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: scrapychat
+          podSelector:
+            matchExpressions:
+              - key: app
+                operator: In
+                values:
+                  - scrapychat-auth
+                  - scrapychat-web
+      ports:
+        - port: 10428
+          protocol: TCP
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: vtsingle
+  policyTypes:
+    - Ingress
+    - Egress

@@ -9,6 +9,7 @@ resources:
   - vlagent-networkpolicy.yaml
   - vlsingle-networkpolicy.yaml
   - vmsingle-networkpolicy.yaml
+  - vtsingle-networkpolicy.yaml
 configMapGenerator:
   - name: grafana-dashboards
     files:
