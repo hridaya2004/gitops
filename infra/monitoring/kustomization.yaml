@@ -16,5 +16,6 @@ configMapGenerator:
       - dashboards/overview.json
       - dashboards/logs.json
       - dashboards/nodes-pods.json
+      - dashboards/scrapychat.json
 generatorOptions:
   disableNameSuffixHash: true
