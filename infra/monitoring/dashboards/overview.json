@@ -1,0 +1,1973 @@
+{
+  "uid": "overview",
+  "title": "Overview",
+  "timezone": "browser",
+  "schemaVersion": 42,
+  "editable": true,
+  "graphTooltip": 1,
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "CPU",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "victoriametrics"
+          },
+          "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{mode=\"idle\"}[$__rate_interval])))",
+          "legendFormat": ""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 70
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Memory",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 3,
+        "y": 0,
+        "w": 3,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "victoriametrics"
+          },
+          "expr": "100 * max(1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)",
+          "legendFormat": ""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 80
+              },
+              {
+                "color": "red",
+                "value": 92
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Swap",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 3,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "victoriametrics"
+          },
+          "expr": "100 * max(1 - node_memory_SwapFree_bytes / node_memory_SwapTotal_bytes)",
+          "legendFormat": ""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 50
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Disk",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 9,
+        "y": 0,
+        "w": 3,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "victoriametrics"
+          },
+          "expr": "100 * max(1 - node_filesystem_avail_bytes{mountpoint=\"/\"} / node_filesystem_size_bytes{mountpoint=\"/\"})",
+          "legendFormat": ""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 75
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Temp",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 3,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "victoriametrics"
+          },
+          "expr": "max(node_thermal_zone_temp)",
+          "legendFormat": ""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 70
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Unready",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 15,
+        "y": 0,
+        "w": 3,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "victoriametrics"
+          },
+          "expr": "count(max by (namespace, pod) (kube_pod_status_ready{condition=\"false\"}) == 1 and on (namespace, pod) max by (namespace, pod) (kube_pod_status_phase{phase=~\"Pending|Running|Unknown\"}) == 1) or vector(0)",
+          "legendFormat": ""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 3
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "stat",
+      "title": "Restarts",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 3,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "victoriametrics"
+          },
+          "expr": "sum(increase_prometheus(max by (namespace, pod, container) (kube_pod_container_status_restarts_total)[$__range:1m]))",
+          "legendFormat": ""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 10
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Visitors",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "editorMode": "code",
+          "queryType": "stats",
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* \"request_Cf-Connecting-Ip\":* | stats count_uniq(\"request_Cf-Connecting-Ip\") as visitors"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "gridPos": {
+        "x": 21,
+        "y": 0,
+        "w": 3,
+        "h": 4
+      },
+      "id": 8
+    },
+    {
+      "type": "row",
+      "title": "Traffic",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 1
+      },
+      "id": 9
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Requests per minute by site",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 12,
+        "h": 11
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "editorMode": "code",
+          "queryType": "statsRange",
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (\"request_Cf-Connecting-Ip\":*) \"cloudflare\" as via | format if (!\"request_Cf-Connecting-Ip\":*) \"direct\" as via | filter via:in($via) | stats by (RequestHost) rate() as rps | math rps * 60 as v | fields _time, RequestHost, v",
+          "legendFormat": "{{RequestHost}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "custom": {
+            "stacking": {
+              "mode": "normal"
+            },
+            "fillOpacity": 80,
+            "lineWidth": 0,
+            "showPoints": "never",
+            "drawStyle": "bars"
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "max"
+          ],
+          "sortBy": "Max",
+          "sortDesc": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "maxDataPoints": 120
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "Traffic served by site",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 5,
+        "w": 12,
+        "h": 11
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "editorMode": "code",
+          "queryType": "statsRange",
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (\"request_Cf-Connecting-Ip\":*) \"cloudflare\" as via | format if (!\"request_Cf-Connecting-Ip\":*) \"direct\" as via | filter via:in($via) | stats by (RequestHost) rate_sum(DownstreamContentSize) as v | fields _time, RequestHost, v",
+          "legendFormat": "{{RequestHost}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "binBps",
+          "min": 0,
+          "custom": {
+            "stacking": {
+              "mode": "normal"
+            },
+            "fillOpacity": 80,
+            "lineWidth": 0,
+            "showPoints": "never",
+            "drawStyle": "bars"
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "max"
+          ],
+          "sortBy": "Max",
+          "sortDesc": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "maxDataPoints": 120
+    },
+    {
+      "type": "table",
+      "title": "Sites",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 16,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "editorMode": "code",
+          "queryType": "instant",
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (\"request_Cf-Connecting-Ip\":*) \"cloudflare\" as via | format if (!\"request_Cf-Connecting-Ip\":*) \"direct\" as via | filter via:in($via)\n| stats by (RequestHost) count() requests, count() if (DownstreamStatus:~\"^5\") errors, quantile(0.95, Duration) if (!DownstreamStatus:101) p95, count_uniq(\"request_Cf-Connecting-Ip\") if (\"request_Cf-Connecting-Ip\":*) visitors, sum(DownstreamContentSize) if (via:=cloudflare) served_cf, sum(DownstreamContentSize) if (via:=direct) served_direct\n| sort by (requests) desc | limit 20"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "extractFields",
+          "options": {
+            "source": "labels",
+            "format": "json",
+            "replace": true
+          }
+        },
+        {
+          "id": "convertFieldType",
+          "options": {
+            "fields": {},
+            "conversions": [
+              {
+                "targetField": "requests",
+                "destinationType": "number"
+              },
+              {
+                "targetField": "served_cf",
+                "destinationType": "number"
+              },
+              {
+                "targetField": "served_direct",
+                "destinationType": "number"
+              },
+              {
+                "targetField": "errors",
+                "destinationType": "number"
+              },
+              {
+                "targetField": "p95",
+                "destinationType": "number"
+              },
+              {
+                "targetField": "visitors",
+                "destinationType": "number"
+              }
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "RequestHost": 0,
+              "requests": 1,
+              "served_cf": 2,
+              "served_direct": 3,
+              "errors": 4,
+              "p95": 5,
+              "visitors": 6
+            },
+            "renameByName": {
+              "RequestHost": "Site",
+              "requests": "Requests",
+              "served_cf": "Cloudflare",
+              "served_direct": "Direct",
+              "errors": "5xx",
+              "p95": "p95 latency",
+              "visitors": "Visitors"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "custom": {
+            "minWidth": 80
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "p95 latency"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ns"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Cloudflare"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Direct"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 210
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "id": 12
+    },
+    {
+      "type": "table",
+      "title": "Countries",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 16,
+        "w": 8,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "editorMode": "code",
+          "queryType": "instant",
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* \"request_Cf-Connecting-Ip\":*\n| stats by (\"request_Cf-Ipcountry\") count_uniq(\"request_Cf-Connecting-Ip\") visitors, count() requests\n| sort by (visitors) desc | limit 20"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "extractFields",
+          "options": {
+            "source": "labels",
+            "format": "json",
+            "replace": true
+          }
+        },
+        {
+          "id": "convertFieldType",
+          "options": {
+            "fields": {},
+            "conversions": [
+              {
+                "targetField": "visitors",
+                "destinationType": "number"
+              },
+              {
+                "targetField": "requests",
+                "destinationType": "number"
+              }
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "request_Cf-Ipcountry": 0,
+              "visitors": 1,
+              "requests": 2
+            },
+            "renameByName": {
+              "request_Cf-Ipcountry": "Country",
+              "visitors": "Visitors",
+              "requests": "Requests"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "custom": {
+            "minWidth": 80
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Country"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "AC": {
+                        "text": "Ascension Island"
+                      },
+                      "AD": {
+                        "text": "Andorra"
+                      },
+                      "AE": {
+                        "text": "United Arab Emirates"
+                      },
+                      "AF": {
+                        "text": "Afghanistan"
+                      },
+                      "AG": {
+                        "text": "Antigua & Barbuda"
+                      },
+                      "AI": {
+                        "text": "Anguilla"
+                      },
+                      "AL": {
+                        "text": "Albania"
+                      },
+                      "AM": {
+                        "text": "Armenia"
+                      },
+                      "AO": {
+                        "text": "Angola"
+                      },
+                      "AQ": {
+                        "text": "Antarctica"
+                      },
+                      "AR": {
+                        "text": "Argentina"
+                      },
+                      "AS": {
+                        "text": "American Samoa"
+                      },
+                      "AT": {
+                        "text": "Austria"
+                      },
+                      "AU": {
+                        "text": "Australia"
+                      },
+                      "AW": {
+                        "text": "Aruba"
+                      },
+                      "AX": {
+                        "text": "Åland Islands"
+                      },
+                      "AZ": {
+                        "text": "Azerbaijan"
+                      },
+                      "BA": {
+                        "text": "Bosnia & Herzegovina"
+                      },
+                      "BB": {
+                        "text": "Barbados"
+                      },
+                      "BD": {
+                        "text": "Bangladesh"
+                      },
+                      "BE": {
+                        "text": "Belgium"
+                      },
+                      "BF": {
+                        "text": "Burkina Faso"
+                      },
+                      "BG": {
+                        "text": "Bulgaria"
+                      },
+                      "BH": {
+                        "text": "Bahrain"
+                      },
+                      "BI": {
+                        "text": "Burundi"
+                      },
+                      "BJ": {
+                        "text": "Benin"
+                      },
+                      "BL": {
+                        "text": "St. Barthélemy"
+                      },
+                      "BM": {
+                        "text": "Bermuda"
+                      },
+                      "BN": {
+                        "text": "Brunei"
+                      },
+                      "BO": {
+                        "text": "Bolivia"
+                      },
+                      "BQ": {
+                        "text": "Caribbean Netherlands"
+                      },
+                      "BR": {
+                        "text": "Brazil"
+                      },
+                      "BS": {
+                        "text": "Bahamas"
+                      },
+                      "BT": {
+                        "text": "Bhutan"
+                      },
+                      "BV": {
+                        "text": "Bouvet Island"
+                      },
+                      "BW": {
+                        "text": "Botswana"
+                      },
+                      "BY": {
+                        "text": "Belarus"
+                      },
+                      "BZ": {
+                        "text": "Belize"
+                      },
+                      "CA": {
+                        "text": "Canada"
+                      },
+                      "CC": {
+                        "text": "Cocos (Keeling) Islands"
+                      },
+                      "CD": {
+                        "text": "Congo - Kinshasa"
+                      },
+                      "CF": {
+                        "text": "Central African Republic"
+                      },
+                      "CG": {
+                        "text": "Congo - Brazzaville"
+                      },
+                      "CH": {
+                        "text": "Switzerland"
+                      },
+                      "CI": {
+                        "text": "Côte d’Ivoire"
+                      },
+                      "CK": {
+                        "text": "Cook Islands"
+                      },
+                      "CL": {
+                        "text": "Chile"
+                      },
+                      "CM": {
+                        "text": "Cameroon"
+                      },
+                      "CN": {
+                        "text": "China"
+                      },
+                      "CO": {
+                        "text": "Colombia"
+                      },
+                      "CP": {
+                        "text": "Clipperton Island"
+                      },
+                      "CQ": {
+                        "text": "Sark"
+                      },
+                      "CR": {
+                        "text": "Costa Rica"
+                      },
+                      "CU": {
+                        "text": "Cuba"
+                      },
+                      "CV": {
+                        "text": "Cape Verde"
+                      },
+                      "CW": {
+                        "text": "Curaçao"
+                      },
+                      "CX": {
+                        "text": "Christmas Island"
+                      },
+                      "CY": {
+                        "text": "Cyprus"
+                      },
+                      "CZ": {
+                        "text": "Czechia"
+                      },
+                      "DE": {
+                        "text": "Germany"
+                      },
+                      "DG": {
+                        "text": "Diego Garcia"
+                      },
+                      "DJ": {
+                        "text": "Djibouti"
+                      },
+                      "DK": {
+                        "text": "Denmark"
+                      },
+                      "DM": {
+                        "text": "Dominica"
+                      },
+                      "DO": {
+                        "text": "Dominican Republic"
+                      },
+                      "DZ": {
+                        "text": "Algeria"
+                      },
+                      "EA": {
+                        "text": "Ceuta & Melilla"
+                      },
+                      "EC": {
+                        "text": "Ecuador"
+                      },
+                      "EE": {
+                        "text": "Estonia"
+                      },
+                      "EG": {
+                        "text": "Egypt"
+                      },
+                      "EH": {
+                        "text": "Western Sahara"
+                      },
+                      "ER": {
+                        "text": "Eritrea"
+                      },
+                      "ES": {
+                        "text": "Spain"
+                      },
+                      "ET": {
+                        "text": "Ethiopia"
+                      },
+                      "FI": {
+                        "text": "Finland"
+                      },
+                      "FJ": {
+                        "text": "Fiji"
+                      },
+                      "FK": {
+                        "text": "Falkland Islands"
+                      },
+                      "FM": {
+                        "text": "Micronesia"
+                      },
+                      "FO": {
+                        "text": "Faroe Islands"
+                      },
+                      "FR": {
+                        "text": "France"
+                      },
+                      "GA": {
+                        "text": "Gabon"
+                      },
+                      "GB": {
+                        "text": "United Kingdom"
+                      },
+                      "GD": {
+                        "text": "Grenada"
+                      },
+                      "GE": {
+                        "text": "Georgia"
+                      },
+                      "GF": {
+                        "text": "French Guiana"
+                      },
+                      "GG": {
+                        "text": "Guernsey"
+                      },
+                      "GH": {
+                        "text": "Ghana"
+                      },
+                      "GI": {
+                        "text": "Gibraltar"
+                      },
+                      "GL": {
+                        "text": "Greenland"
+                      },
+                      "GM": {
+                        "text": "Gambia"
+                      },
+                      "GN": {
+                        "text": "Guinea"
+                      },
+                      "GP": {
+                        "text": "Guadeloupe"
+                      },
+                      "GQ": {
+                        "text": "Equatorial Guinea"
+                      },
+                      "GR": {
+                        "text": "Greece"
+                      },
+                      "GS": {
+                        "text": "South Georgia & South Sandwich Islands"
+                      },
+                      "GT": {
+                        "text": "Guatemala"
+                      },
+                      "GU": {
+                        "text": "Guam"
+                      },
+                      "GW": {
+                        "text": "Guinea-Bissau"
+                      },
+                      "GY": {
+                        "text": "Guyana"
+                      },
+                      "HK": {
+                        "text": "Hong Kong SAR China"
+                      },
+                      "HM": {
+                        "text": "Heard & McDonald Islands"
+                      },
+                      "HN": {
+                        "text": "Honduras"
+                      },
+                      "HR": {
+                        "text": "Croatia"
+                      },
+                      "HT": {
+                        "text": "Haiti"
+                      },
+                      "HU": {
+                        "text": "Hungary"
+                      },
+                      "IC": {
+                        "text": "Canary Islands"
+                      },
+                      "ID": {
+                        "text": "Indonesia"
+                      },
+                      "IE": {
+                        "text": "Ireland"
+                      },
+                      "IL": {
+                        "text": "Israel"
+                      },
+                      "IM": {
+                        "text": "Isle of Man"
+                      },
+                      "IN": {
+                        "text": "India"
+                      },
+                      "IO": {
+                        "text": "British Indian Ocean Territory"
+                      },
+                      "IQ": {
+                        "text": "Iraq"
+                      },
+                      "IR": {
+                        "text": "Iran"
+                      },
+                      "IS": {
+                        "text": "Iceland"
+                      },
+                      "IT": {
+                        "text": "Italy"
+                      },
+                      "JE": {
+                        "text": "Jersey"
+                      },
+                      "JM": {
+                        "text": "Jamaica"
+                      },
+                      "JO": {
+                        "text": "Jordan"
+                      },
+                      "JP": {
+                        "text": "Japan"
+                      },
+                      "KE": {
+                        "text": "Kenya"
+                      },
+                      "KG": {
+                        "text": "Kyrgyzstan"
+                      },
+                      "KH": {
+                        "text": "Cambodia"
+                      },
+                      "KI": {
+                        "text": "Kiribati"
+                      },
+                      "KM": {
+                        "text": "Comoros"
+                      },
+                      "KN": {
+                        "text": "St. Kitts & Nevis"
+                      },
+                      "KP": {
+                        "text": "North Korea"
+                      },
+                      "KR": {
+                        "text": "South Korea"
+                      },
+                      "KW": {
+                        "text": "Kuwait"
+                      },
+                      "KY": {
+                        "text": "Cayman Islands"
+                      },
+                      "KZ": {
+                        "text": "Kazakhstan"
+                      },
+                      "LA": {
+                        "text": "Laos"
+                      },
+                      "LB": {
+                        "text": "Lebanon"
+                      },
+                      "LC": {
+                        "text": "St. Lucia"
+                      },
+                      "LI": {
+                        "text": "Liechtenstein"
+                      },
+                      "LK": {
+                        "text": "Sri Lanka"
+                      },
+                      "LR": {
+                        "text": "Liberia"
+                      },
+                      "LS": {
+                        "text": "Lesotho"
+                      },
+                      "LT": {
+                        "text": "Lithuania"
+                      },
+                      "LU": {
+                        "text": "Luxembourg"
+                      },
+                      "LV": {
+                        "text": "Latvia"
+                      },
+                      "LY": {
+                        "text": "Libya"
+                      },
+                      "MA": {
+                        "text": "Morocco"
+                      },
+                      "MC": {
+                        "text": "Monaco"
+                      },
+                      "MD": {
+                        "text": "Moldova"
+                      },
+                      "ME": {
+                        "text": "Montenegro"
+                      },
+                      "MF": {
+                        "text": "St. Martin"
+                      },
+                      "MG": {
+                        "text": "Madagascar"
+                      },
+                      "MH": {
+                        "text": "Marshall Islands"
+                      },
+                      "MK": {
+                        "text": "North Macedonia"
+                      },
+                      "ML": {
+                        "text": "Mali"
+                      },
+                      "MM": {
+                        "text": "Myanmar (Burma)"
+                      },
+                      "MN": {
+                        "text": "Mongolia"
+                      },
+                      "MO": {
+                        "text": "Macao SAR China"
+                      },
+                      "MP": {
+                        "text": "Northern Mariana Islands"
+                      },
+                      "MQ": {
+                        "text": "Martinique"
+                      },
+                      "MR": {
+                        "text": "Mauritania"
+                      },
+                      "MS": {
+                        "text": "Montserrat"
+                      },
+                      "MT": {
+                        "text": "Malta"
+                      },
+                      "MU": {
+                        "text": "Mauritius"
+                      },
+                      "MV": {
+                        "text": "Maldives"
+                      },
+                      "MW": {
+                        "text": "Malawi"
+                      },
+                      "MX": {
+                        "text": "Mexico"
+                      },
+                      "MY": {
+                        "text": "Malaysia"
+                      },
+                      "MZ": {
+                        "text": "Mozambique"
+                      },
+                      "NA": {
+                        "text": "Namibia"
+                      },
+                      "NC": {
+                        "text": "New Caledonia"
+                      },
+                      "NE": {
+                        "text": "Niger"
+                      },
+                      "NF": {
+                        "text": "Norfolk Island"
+                      },
+                      "NG": {
+                        "text": "Nigeria"
+                      },
+                      "NI": {
+                        "text": "Nicaragua"
+                      },
+                      "NL": {
+                        "text": "Netherlands"
+                      },
+                      "NO": {
+                        "text": "Norway"
+                      },
+                      "NP": {
+                        "text": "Nepal"
+                      },
+                      "NR": {
+                        "text": "Nauru"
+                      },
+                      "NU": {
+                        "text": "Niue"
+                      },
+                      "NZ": {
+                        "text": "New Zealand"
+                      },
+                      "OM": {
+                        "text": "Oman"
+                      },
+                      "PA": {
+                        "text": "Panama"
+                      },
+                      "PE": {
+                        "text": "Peru"
+                      },
+                      "PF": {
+                        "text": "French Polynesia"
+                      },
+                      "PG": {
+                        "text": "Papua New Guinea"
+                      },
+                      "PH": {
+                        "text": "Philippines"
+                      },
+                      "PK": {
+                        "text": "Pakistan"
+                      },
+                      "PL": {
+                        "text": "Poland"
+                      },
+                      "PM": {
+                        "text": "St. Pierre & Miquelon"
+                      },
+                      "PN": {
+                        "text": "Pitcairn Islands"
+                      },
+                      "PR": {
+                        "text": "Puerto Rico"
+                      },
+                      "PS": {
+                        "text": "Palestinian Territories"
+                      },
+                      "PT": {
+                        "text": "Portugal"
+                      },
+                      "PW": {
+                        "text": "Palau"
+                      },
+                      "PY": {
+                        "text": "Paraguay"
+                      },
+                      "QA": {
+                        "text": "Qatar"
+                      },
+                      "RE": {
+                        "text": "Réunion"
+                      },
+                      "RO": {
+                        "text": "Romania"
+                      },
+                      "RS": {
+                        "text": "Serbia"
+                      },
+                      "RU": {
+                        "text": "Russia"
+                      },
+                      "RW": {
+                        "text": "Rwanda"
+                      },
+                      "SA": {
+                        "text": "Saudi Arabia"
+                      },
+                      "SB": {
+                        "text": "Solomon Islands"
+                      },
+                      "SC": {
+                        "text": "Seychelles"
+                      },
+                      "SD": {
+                        "text": "Sudan"
+                      },
+                      "SE": {
+                        "text": "Sweden"
+                      },
+                      "SG": {
+                        "text": "Singapore"
+                      },
+                      "SH": {
+                        "text": "St. Helena"
+                      },
+                      "SI": {
+                        "text": "Slovenia"
+                      },
+                      "SJ": {
+                        "text": "Svalbard & Jan Mayen"
+                      },
+                      "SK": {
+                        "text": "Slovakia"
+                      },
+                      "SL": {
+                        "text": "Sierra Leone"
+                      },
+                      "SM": {
+                        "text": "San Marino"
+                      },
+                      "SN": {
+                        "text": "Senegal"
+                      },
+                      "SO": {
+                        "text": "Somalia"
+                      },
+                      "SR": {
+                        "text": "Suriname"
+                      },
+                      "SS": {
+                        "text": "South Sudan"
+                      },
+                      "ST": {
+                        "text": "São Tomé & Príncipe"
+                      },
+                      "SV": {
+                        "text": "El Salvador"
+                      },
+                      "SX": {
+                        "text": "Sint Maarten"
+                      },
+                      "SY": {
+                        "text": "Syria"
+                      },
+                      "SZ": {
+                        "text": "Eswatini"
+                      },
+                      "TA": {
+                        "text": "Tristan da Cunha"
+                      },
+                      "TC": {
+                        "text": "Turks & Caicos Islands"
+                      },
+                      "TD": {
+                        "text": "Chad"
+                      },
+                      "TF": {
+                        "text": "French Southern Territories"
+                      },
+                      "TG": {
+                        "text": "Togo"
+                      },
+                      "TH": {
+                        "text": "Thailand"
+                      },
+                      "TJ": {
+                        "text": "Tajikistan"
+                      },
+                      "TK": {
+                        "text": "Tokelau"
+                      },
+                      "TL": {
+                        "text": "Timor-Leste"
+                      },
+                      "TM": {
+                        "text": "Turkmenistan"
+                      },
+                      "TN": {
+                        "text": "Tunisia"
+                      },
+                      "TO": {
+                        "text": "Tonga"
+                      },
+                      "TR": {
+                        "text": "Türkiye"
+                      },
+                      "TT": {
+                        "text": "Trinidad & Tobago"
+                      },
+                      "TV": {
+                        "text": "Tuvalu"
+                      },
+                      "TW": {
+                        "text": "Taiwan"
+                      },
+                      "TZ": {
+                        "text": "Tanzania"
+                      },
+                      "UA": {
+                        "text": "Ukraine"
+                      },
+                      "UG": {
+                        "text": "Uganda"
+                      },
+                      "UM": {
+                        "text": "U.S. Outlying Islands"
+                      },
+                      "US": {
+                        "text": "United States"
+                      },
+                      "UY": {
+                        "text": "Uruguay"
+                      },
+                      "UZ": {
+                        "text": "Uzbekistan"
+                      },
+                      "VA": {
+                        "text": "Vatican City"
+                      },
+                      "VC": {
+                        "text": "St. Vincent & Grenadines"
+                      },
+                      "VE": {
+                        "text": "Venezuela"
+                      },
+                      "VG": {
+                        "text": "British Virgin Islands"
+                      },
+                      "VI": {
+                        "text": "U.S. Virgin Islands"
+                      },
+                      "VN": {
+                        "text": "Vietnam"
+                      },
+                      "VU": {
+                        "text": "Vanuatu"
+                      },
+                      "WF": {
+                        "text": "Wallis & Futuna"
+                      },
+                      "WS": {
+                        "text": "Samoa"
+                      },
+                      "XK": {
+                        "text": "Kosovo"
+                      },
+                      "YE": {
+                        "text": "Yemen"
+                      },
+                      "YT": {
+                        "text": "Mayotte"
+                      },
+                      "ZA": {
+                        "text": "South Africa"
+                      },
+                      "ZM": {
+                        "text": "Zambia"
+                      },
+                      "ZW": {
+                        "text": "Zimbabwe"
+                      },
+                      "XX": {
+                        "text": "Unknown"
+                      },
+                      "T1": {
+                        "text": "Tor"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Country"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 150
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "id": 13
+    },
+    {
+      "type": "row",
+      "title": "Problems",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 26,
+        "w": 24,
+        "h": 1
+      },
+      "id": 14
+    },
+    {
+      "id": 15,
+      "type": "timeseries",
+      "title": "Errors logged by app",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 27,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "editorMode": "code",
+          "queryType": "statsRange",
+          "expr": "!\"kube-probe\" (level:~\"(?i)^(err|crit|fatal|panic|50|60)\" or (!level:* _msg:~\"\\\\b(ERROR|ERR|FATAL|PANIC)\\\\b|level=(error|fatal)|\\\\[(E|error|crit|alert|emerg)\\\\]\")) | rename kubernetes.pod_namespace as app | stats by (app) count() as errors",
+          "legendFormat": "{{app}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "custom": {
+            "stacking": {
+              "mode": "normal"
+            },
+            "fillOpacity": 80,
+            "lineWidth": 0,
+            "showPoints": "never",
+            "drawStyle": "bars"
+          },
+          "decimals": 0,
+          "links": [
+            {
+              "title": "Show these logs",
+              "url": "/d/logs?var-namespace=${__field.labels.app}&var-level=error&${__url_time_range}"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "sum"
+          ],
+          "sortBy": "Total",
+          "sortDesc": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "maxDataPoints": 120
+    },
+    {
+      "id": 16,
+      "type": "timeseries",
+      "title": "5xx errors per minute by site",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 27,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "editorMode": "code",
+          "queryType": "statsRange",
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* DownstreamStatus:~\"^5\" | format if (\"request_Cf-Connecting-Ip\":*) \"cloudflare\" as via | format if (!\"request_Cf-Connecting-Ip\":*) \"direct\" as via | filter via:in($via) | stats by (RequestHost) rate() as rps | math rps * 60 as v | fields _time, RequestHost, v",
+          "legendFormat": "{{RequestHost}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "custom": {
+            "stacking": {
+              "mode": "normal"
+            },
+            "fillOpacity": 80,
+            "lineWidth": 0,
+            "showPoints": "never",
+            "drawStyle": "bars"
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "max"
+          ],
+          "sortBy": "Max",
+          "sortDesc": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "maxDataPoints": 120
+    },
+    {
+      "type": "row",
+      "title": "Resources",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 36,
+        "w": 24,
+        "h": 1
+      },
+      "id": 17
+    },
+    {
+      "id": 18,
+      "type": "timeseries",
+      "title": "CPU cores by app",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 37,
+        "w": 12,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "victoriametrics"
+          },
+          "expr": "topk(10, sum by (namespace) (rate(pod_cpu_usage_seconds_total[$__rate_interval])))",
+          "legendFormat": "{{namespace}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "custom": {
+            "stacking": {
+              "mode": "normal"
+            },
+            "fillOpacity": 25,
+            "lineWidth": 1,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "lastNotNull"
+          ],
+          "sortBy": "Last *",
+          "sortDesc": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 19,
+      "type": "timeseries",
+      "title": "Memory by app",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 37,
+        "w": 12,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "victoriametrics"
+          },
+          "expr": "topk(10, sum by (namespace) (pod_memory_working_set_bytes))",
+          "legendFormat": "{{namespace}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "min": 0,
+          "custom": {
+            "stacking": {
+              "mode": "normal"
+            },
+            "fillOpacity": 25,
+            "lineWidth": 1,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "lastNotNull"
+          ],
+          "sortBy": "Last *",
+          "sortDesc": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    }
+  ],
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "refresh": "1m",
+  "annotations": {
+    "list": [
+      {
+        "name": "Deploys",
+        "enable": true,
+        "iconColor": "purple",
+        "datasource": {
+          "type": "victoriametrics-logs-datasource",
+          "uid": "victorialogs"
+        },
+        "target": {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "editorMode": "code",
+          "queryType": "instant",
+          "expr": "kubernetes.pod_namespace:=argocd kubernetes.container_name:=sync !application:=\"root-app\" | format if (level:=info) \"Deployed <application>\" as _msg",
+          "maxLines": 100
+        },
+        "mappings": {
+          "time": {
+            "source": "field",
+            "value": "Time"
+          },
+          "text": {
+            "source": "field",
+            "value": "Line"
+          }
+        }
+      }
+    ]
+  },
+  "templating": {
+    "list": [
+      {
+        "type": "custom",
+        "name": "via",
+        "label": "Via",
+        "description": "Direct is anything that skips Cloudflare, such as Tailscale",
+        "query": "cloudflare,direct",
+        "multi": false,
+        "includeAll": true,
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": []
+      }
+    ]
+  }
+}
