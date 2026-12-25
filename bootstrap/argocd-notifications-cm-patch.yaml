@@ -30,7 +30,7 @@ data:
   template.app-sync-succeeded: |
     message: |
       ✅ *{{.app.metadata.name}}* synced successfully
-      Revision: `{{.app.status.sync.revision | trunc 7}}`
+      Revision: `{{range $i, $r := default (list .app.status.sync.revision) .app.status.sync.revisions}}{{if $i}}, {{end}}{{if eq (len $r) 40}}{{trunc 7 $r}}{{else}}{{$r}}{{end}}{{end}}`
   template.sync-log: |
     webhook:
       victorialogs:
