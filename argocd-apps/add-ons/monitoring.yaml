@@ -302,7 +302,7 @@ spec:
                     namespace: traefik
                     sectionName: websecure
       repoURL: https://victoriametrics.github.io/helm-charts
-      targetRevision: 0.101.0
+      targetRevision: 0.102.0
     - path: infra/monitoring
       repoURL: https://github.com/hridaya2004/gitops.git
       targetRevision: main
