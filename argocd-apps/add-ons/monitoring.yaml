@@ -84,7 +84,7 @@ spec:
               logFormat: json
               ingestOnlyMode: false
               selectAllByDefault: true
-              retentionPeriod: 90d
+              retentionPeriod: 14d
               useStrictSecurity: true
               storage:
                 resources:
@@ -102,7 +102,7 @@ spec:
             spec:
               logFormat: json
               disableSelfServiceScrape: true
-              retentionPeriod: 90d
+              retentionPeriod: 14d
               extraArgs:
                 memory.allowedPercent: "40"
               # local-path does not enforce the volume size
@@ -124,7 +124,7 @@ spec:
             spec:
               logFormat: json
               disableSelfServiceScrape: true
-              retentionPeriod: 30d
+              retentionPeriod: 14d
               # local-path does not enforce the volume size
               retentionMaxDiskSpaceUsageBytes: 4GiB
               useStrictSecurity: true
