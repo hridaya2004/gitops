@@ -10,7 +10,6 @@ resources:
   - add-ons/cnpg.yaml
   - add-ons/monitoring.yaml
   # services
-  - services/app-lms.yaml
   - services/app-scrapychat.yaml
   - services/app-cgit.yaml
   - services/app-change-detection.yaml
