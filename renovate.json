@@ -2,13 +2,42 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
 
-  "enabledManagers": ["argocd", "kubernetes", "kustomize"],
+  "enabledManagers": ["argocd", "kubernetes", "kustomize", "custom.regex"],
 
   "argocd": {
     "managerFilePatterns": ["/^argocd-apps/.*\\.ya?ml$/"]
   },
 
-  "dependencyDashboard": true,
+  "kubernetes": {
+    "managerFilePatterns": ["/^apps/.*\\.ya?ml$/"]
+  },
+
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Images written as separate repository and tag fields, like Anubis",
+      "managerFilePatterns": ["/^apps/.*\\.ya?ml$/"],
+      "matchStrings": ["repository: (?<depName>\\S+)\\s+tag: (?<currentValue>\\S+)"],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Manifests downloaded from a GitHub release",
+      "managerFilePatterns": ["/(^|/)kustomization\\.ya?ml$/"],
+      "matchStrings": ["https://github\\.com/(?<depName>[^/\\s]+/[^/\\s]+)/releases/download/(?<currentValue>[^/\\s]+)/"],
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "description": "Grafana's VictoriaLogs plugin, pinned inside the Helm values",
+      "managerFilePatterns": ["/^argocd-apps/add-ons/monitoring\\.yaml$/"],
+      "matchStrings": ["victoriametrics-logs-datasource@(?<currentValue>\\S+)"],
+      "depNameTemplate": "VictoriaMetrics/victorialogs-datasource",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.*)$"
+    }
+  ],
+
   "prHourlyLimit": 4,
   "prConcurrentLimit": 10,
 
@@ -16,9 +45,7 @@
     {
       "description": "Own SHA-pinned app images: deployed by their own repos' CI, never propose updates",
       "matchDatasources": ["docker"],
-      "matchPackagePatterns": [
-        "^ghcr\\.io/hridaya2004/"
-      ],
+      "matchPackageNames": ["/^ghcr\\.io/hridaya2004//"],
       "enabled": false
     },
     {
@@ -30,6 +57,11 @@
       "description": "Kyverno policy contains a '!*:latest' glob pattern, not a real image",
       "matchFileNames": ["infra/kyverno/policies/disallow-latest-tag.yaml"],
       "enabled": false
+    },
+    {
+      "description": "LinuxServer tags end in a build number, which would otherwise hide new versions",
+      "matchPackageNames": ["lscr.io/linuxserver/**"],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-ls(?<build>\\d+)$"
     },
     {
       "description": "Grouped patch updates for Helm charts referenced from Argo CD Applications",
@@ -51,7 +83,7 @@
     },
     {
       "description": "Never automerge: merging to main deploys immediately via Argo CD auto-sync",
-      "matchManagers": ["argocd", "kubernetes", "kustomize"],
+      "matchManagers": ["argocd", "kubernetes", "kustomize", "custom.regex"],
       "automerge": false
     }
   ]
