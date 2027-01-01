@@ -11,7 +11,17 @@ data:
     about-filter=/usr/lib/cgit/filters/about-formatting.sh
     readme=:README.md
     enable-index-owner=0
+    # Without these, images in a README are served as web pages
+    mimetype.gif=image/gif
+    mimetype.jpg=image/jpeg
+    mimetype.jpeg=image/jpeg
+    mimetype.png=image/png
+    mimetype.svg=image/svg+xml
+    mimetype.webp=image/webp
     clone-url=https://git.hridaya.dev/$CGIT_REPO_URL
+    remove-suffix=1
+    max-stats=year
+    max-repodesc-length=200
     # Must stay last: earlier settings apply to the repositories it finds
     scan-path=/srv/git
 kind: ConfigMap

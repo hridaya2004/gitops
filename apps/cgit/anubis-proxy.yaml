@@ -5,6 +5,16 @@ metadata:
   namespace: cgit
 spec:
   anubis:
+    config: |
+      bots:
+        # git cannot solve a challenge. Only the files a clone needs are open to it
+        - name: git-clone
+          action: ALLOW
+          expression:
+            all:
+              - userAgent.startsWith("git/")
+              - path.matches("^/[^/]+/(HEAD|info/refs|objects/.+)$")
+        - import: (data)/meta/default-config.yaml
     envExtra:
       - name: DIFFICULTY
         value: "4"

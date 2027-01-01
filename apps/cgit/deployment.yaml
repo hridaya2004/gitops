@@ -41,6 +41,9 @@ spec:
             - mountPath: /etc/cgitrc
               name: config
               subPath: cgitrc
+            # lighttpd spools large responses here while clients download them
+            - mountPath: /tmp
+              name: tmp
       securityContext:
         runAsNonRoot: true
         runAsUser: 65534
@@ -53,3 +56,6 @@ spec:
         - name: repos
           persistentVolumeClaim:
             claimName: cgit-repos
+        - emptyDir:
+            sizeLimit: 1Gi
+          name: tmp

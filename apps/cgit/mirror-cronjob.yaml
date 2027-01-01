@@ -16,6 +16,9 @@ spec:
                 - mirror
                 # Repositories to mirror, one URL per line
                 - https://github.com/hridaya2004/gitops.git
+                - https://github.com/hridaya2004/password-gen.git
+                - https://github.com/hridaya2004/KubeNexus.git
+                - https://github.com/hridaya2004/ScrapyChat.git
               command:
                 - sh
                 - -euc
@@ -27,6 +30,18 @@ spec:
                     git -C "$dir" fetch --prune origin '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'
                     # cgit serves clones over dumb HTTP, which needs this index
                     git -C "$dir" update-server-info
+                    # cgit reads a repository's description and website from its cgitrc.
+                    # If GitHub's API fails, the previous file stays
+                    slug=${url#https://github.com/}
+                    wget -T 20 -qO- "https://api.github.com/repos/${slug%.git}" | perl -MJSON::PP -0777 -ne '
+                      binmode STDOUT, ":utf8";
+                      my $r = decode_json($_);
+                      my ($desc, $site) = map { $_ // "" } @$r{qw(description homepage)};
+                      # One line per value: a newline could smuggle in other cgit settings
+                      s/\s+/ /g, s/^ | $//g for $desc, $site;
+                      print "desc=$desc\n" if $desc;
+                      print "homepage=$site\n" if $site =~ m{^https?://};
+                    ' > "$dir/cgitrc.new" && mv "$dir/cgitrc.new" "$dir/cgitrc" || echo "no GitHub details for $slug"
                   done
               image: alpine/git:2.56.1
               name: mirror
