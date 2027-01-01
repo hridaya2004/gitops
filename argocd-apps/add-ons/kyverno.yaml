@@ -18,6 +18,10 @@ spec:
         values: |
           config:
             preserve: false
+          # Policies only report, so nothing should wait on Kyverno being up
+          features:
+            forceFailurePolicyIgnore:
+              enabled: true
           webhookLabels:
             app.kubernetes.io/managed-by: argocd
           backgroundController:
