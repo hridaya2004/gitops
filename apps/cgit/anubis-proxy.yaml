@@ -28,7 +28,7 @@ spec:
         value: "true"
     image:
       repository: ghcr.io/techarohq/anubis
-      tag: v1.28.2
+      tag: v1.29.1
     keys:
       existingSecret: anubis-key
     persistence:
