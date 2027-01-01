@@ -13,7 +13,7 @@ spec:
         app: cgit
     spec:
       containers:
-        - image: ghcr.io/hridaya2004/cgit:sha-b744c41
+        - image: ghcr.io/hridaya2004/cgit:sha-19aa6b2
           name: cgit
           ports:
             - containerPort: 8080
