@@ -55,6 +55,23 @@ spec:
               - vaultwarden.hridaya.dev
             path: /
             rules:
+              # Only the admin page, a login here would break the Bitwarden apps
+              - matches:
+                  - path:
+                      type: PathPrefix
+                      value: /admin
+                filters:
+                  - type: ExtensionRef
+                    extensionRef:
+                      group: traefik.io
+                      kind: Middleware
+                      name: tinyauth
+                backendRefs:
+                  - group: ""
+                    kind: Service
+                    name: vaultwarden
+                    port: 80
+                    weight: 1
               - matches:
                   - path:
                       type: PathPrefix

@@ -1,0 +1,10 @@
+# Pocket ID login for apps without their own. A route can only use a middleware
+# from its own namespace, so each app gets a copy. Also list the app's groups in
+# apps/tinyauth, or any signed-in user gets through.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: tinyauth
+spec:
+  forwardAuth:
+    address: http://tinyauth.tinyauth.svc.cluster.local/api/auth/traefik
