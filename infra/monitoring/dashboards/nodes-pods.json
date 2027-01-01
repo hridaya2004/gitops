@@ -97,7 +97,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "archlinux"
+              "options": "homeserver"
             },
             "properties": [
               {
@@ -181,7 +181,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "archlinux"
+              "options": "homeserver"
             },
             "properties": [
               {
@@ -265,7 +265,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "archlinux"
+              "options": "homeserver"
             },
             "properties": [
               {
