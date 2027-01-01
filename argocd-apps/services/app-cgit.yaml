@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+  name: cgit
+  namespace: argocd
+spec:
+  destination:
+    namespace: cgit
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    path: apps/cgit
+    repoURL: https://github.com/hridaya2004/gitops.git
+    targetRevision: main
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

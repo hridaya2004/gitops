@@ -1,0 +1,52 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cgit-mirror
+spec:
+  concurrencyPolicy: Forbid
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      activeDeadlineSeconds: 1800
+      backoffLimit: 1
+      template:
+        spec:
+          containers:
+            - args:
+                - mirror
+                # Repositories to mirror, one URL per line
+                - https://github.com/hridaya2004/gitops.git
+              command:
+                - sh
+                - -euc
+                - |
+                  for url; do
+                    dir=$(basename "$url")
+                    [ -d "$dir" ] || git clone --bare --template= "$url" "$dir"
+                    # Not --mirror: that would also publish GitHub's pull request refs
+                    git -C "$dir" fetch --prune origin '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'
+                    # cgit serves clones over dumb HTTP, which needs this index
+                    git -C "$dir" update-server-info
+                  done
+              image: alpine/git:2.56.1
+              name: mirror
+              resources:
+                limits:
+                  cpu: 500m
+                  memory: 512Mi
+                requests:
+                  cpu: 10m
+                  memory: 64Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+              volumeMounts:
+                - mountPath: /srv/git
+                  name: repos
+              workingDir: /srv/git
+          restartPolicy: Never
+          volumes:
+            - name: repos
+              persistentVolumeClaim:
+                claimName: cgit-repos
+  schedule: "*/15 * * * *"
+  successfulJobsHistoryLimit: 1

@@ -12,7 +12,7 @@ resources:
   # services
   - services/app-lms.yaml
   - services/app-scrapychat.yaml
-  - services/app-gitea.yaml
+  - services/app-cgit.yaml
   - services/app-change-detection.yaml
   - services/app-vaultwarden.yaml
   - services/app-pocket-id.yaml
