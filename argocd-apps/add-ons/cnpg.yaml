@@ -14,15 +14,6 @@ spec:
     - chart: cloudnative-pg
       repoURL: https://cloudnative-pg.github.io/charts
       targetRevision: 0.30.0
-    - chart: cluster
-      helm:
-        values: |
-          cluster:
-            instances: 1
-            storage:
-              size: 2Gi
-      repoURL: https://cloudnative-pg.github.io/charts
-      targetRevision: 0.9.0
   syncPolicy:
     automated:
       prune: true
