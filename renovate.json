@@ -23,9 +23,12 @@
     },
     {
       "customType": "regex",
-      "description": "Manifests downloaded from a GitHub release",
+      "description": "Manifests downloaded from a GitHub release or tag",
       "managerFilePatterns": ["/(^|/)kustomization\\.ya?ml$/"],
-      "matchStrings": ["https://github\\.com/(?<depName>[^/\\s]+/[^/\\s]+)/releases/download/(?<currentValue>[^/\\s]+)/"],
+      "matchStrings": [
+        "https://github\\.com/(?<depName>[^/\\s]+/[^/\\s]+)/releases/download/(?<currentValue>[^/\\s]+)/",
+        "https://raw\\.githubusercontent\\.com/(?<depName>[^/\\s]+/[^/\\s]+)/(?<currentValue>v[^/\\s]+)/"
+      ],
       "datasourceTemplate": "github-releases"
     },
     {
