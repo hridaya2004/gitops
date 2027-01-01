@@ -14,7 +14,7 @@ spec:
     - backendRefs:
         - group: ""
           kind: Service
-          name: change-detection
+          name: oauth2-proxy
           port: 80
           weight: 1
       filters:
@@ -22,11 +22,6 @@ spec:
             remove:
               - Origin
           type: RequestHeaderModifier
-        - extensionRef:
-            group: traefik.io
-            kind: Middleware
-            name: change-detection-auth
-          type: ExtensionRef
       matches:
         - path:
             type: PathPrefix
@@ -34,15 +29,9 @@ spec:
     - backendRefs:
         - group: ""
           kind: Service
-          name: change-detection
+          name: oauth2-proxy
           port: 80
           weight: 1
-      filters:
-        - extensionRef:
-            group: traefik.io
-            kind: Middleware
-            name: change-detection-auth
-          type: ExtensionRef
       matches:
         - path:
             type: PathPrefix

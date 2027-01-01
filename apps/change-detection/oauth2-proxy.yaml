@@ -1,0 +1,71 @@
+# Pocket ID login in front of changedetection, which cannot do it itself
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: oauth2-proxy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: oauth2-proxy
+  template:
+    metadata:
+      labels:
+        app: oauth2-proxy
+    spec:
+      containers:
+        - args:
+            - --http-address=0.0.0.0:4180
+            - --upstream=http://change-detection
+            - --redirect-url=https://changedetection.hridaya.dev/oauth2/callback
+            - --provider=oidc
+            - --provider-display-name=Pocket ID
+            - --oidc-issuer-url=https://auth.hridaya.dev
+            - --scope=openid profile email groups
+            - --code-challenge-method=S256
+            - --allowed-group=admins
+            # Who may sign in is decided by the group, not the email address
+            - --email-domain=*
+            - --insecure-oidc-allow-unverified-email=true
+            - --skip-provider-button=true
+          envFrom:
+            # OAUTH2_PROXY_CLIENT_ID, _CLIENT_SECRET and _COOKIE_SECRET
+            - secretRef:
+                name: oauth2-proxy
+          image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.6
+          name: oauth2-proxy
+          ports:
+            - containerPort: 4180
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: http
+          resources:
+            limits:
+              memory: 128Mi
+            requests:
+              cpu: 10m
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile:
+          type: RuntimeDefault
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: oauth2-proxy
+spec:
+  ports:
+    - port: 80
+      targetPort: http
+  selector:
+    app: oauth2-proxy

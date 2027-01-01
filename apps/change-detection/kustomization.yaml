@@ -8,6 +8,6 @@ resources:
   - browser-service.yaml
   - pvc.yaml
   - httproute.yaml
-  - middleware.yaml
-  - secret.yaml
+  - oauth2-proxy.yaml
+  - sealedsecret.yaml
   - configmap.yaml
