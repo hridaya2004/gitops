@@ -16,3 +16,4 @@ resources:
   - services/app-vaultwarden.yaml
   - services/app-pocket-id.yaml
   - services/app-wastebin.yaml
+  - services/app-tinyauth.yaml

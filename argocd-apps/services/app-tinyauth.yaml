@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+  name: tinyauth
+  namespace: argocd
+spec:
+  destination:
+    namespace: tinyauth
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    path: apps/tinyauth
+    repoURL: https://github.com/hridaya2004/gitops.git
+    targetRevision: main
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
