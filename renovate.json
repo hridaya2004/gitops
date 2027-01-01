@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
+  "extends": ["config:recommended", "group:allNonMajor"],
 
   "enabledManagers": ["argocd", "kubernetes", "kustomize", "custom.regex"],
 
@@ -62,18 +62,6 @@
       "description": "LinuxServer tags end in a build number, which would otherwise hide new versions",
       "matchPackageNames": ["lscr.io/linuxserver/**"],
       "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-ls(?<build>\\d+)$"
-    },
-    {
-      "description": "Grouped patch updates for Helm charts referenced from Argo CD Applications",
-      "matchManagers": ["argocd"],
-      "matchUpdateTypes": ["patch"],
-      "groupName": "helm patch updates"
-    },
-    {
-      "description": "Grouped minor updates for Helm charts - review CRD changes before merging",
-      "matchManagers": ["argocd"],
-      "matchUpdateTypes": ["minor"],
-      "groupName": "helm minor updates"
     },
     {
       "description": "Major Helm updates stay separate and ungrouped",
