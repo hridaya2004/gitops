@@ -55,6 +55,9 @@ spec:
           volumeMounts:
             - mountPath: /data
               name: redis-data
+      # Next to lms-be, a call from the other node takes 190 ms
+      nodeSelector:
+        kubernetes.io/hostname: homeserver
       volumes:
         - emptyDir: {}
           name: redis-data

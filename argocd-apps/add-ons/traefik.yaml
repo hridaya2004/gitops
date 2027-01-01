@@ -14,8 +14,13 @@ spec:
     - chart: traefik
       helm:
         values: |
-          nodeSelector:
-            node-role.kubernetes.io/control-plane: "true"
+          # One per node, each answering its own node's traffic, so the home network
+          # never crosses to remoteserver
+          deployment:
+            kind: DaemonSet
+          service:
+            spec:
+              trafficDistribution: PreferSameNode
           # Feeds the Grafana dashboards. Query strings can carry OAuth codes.
           accessLog:
             enabled: true

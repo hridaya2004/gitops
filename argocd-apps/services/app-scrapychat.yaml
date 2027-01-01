@@ -11,6 +11,17 @@ spec:
     server: https://kubernetes.default.svc
   project: default
   source:
+    # Next to the backend, a call from the other node takes 190 ms
+    kustomize:
+      patches:
+        - patch: |
+            - op: add
+              path: /spec/template/spec/nodeSelector
+              value:
+                kubernetes.io/hostname: homeserver
+          target:
+            kind: Deployment
+            name: scrapychat-redis
     path: k8s/
     repoURL: https://github.com/hridaya2004/scrapychat.git
     targetRevision: main
