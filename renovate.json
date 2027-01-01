@@ -15,10 +15,11 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Images written as separate repository and tag fields, like Anubis",
+      "description": "Anubis, looked up on GitHub because its image links to the base image's website",
       "managerFilePatterns": ["/^apps/.*\\.ya?ml$/"],
-      "matchStrings": ["repository: (?<depName>\\S+)\\s+tag: (?<currentValue>\\S+)"],
-      "datasourceTemplate": "docker"
+      "matchStrings": ["repository: ghcr\\.io/techarohq/anubis\\s+tag: (?<currentValue>\\S+)"],
+      "depNameTemplate": "TecharoHQ/anubis",
+      "datasourceTemplate": "github-releases"
     },
     {
       "customType": "regex",
